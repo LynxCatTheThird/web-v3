@@ -1,109 +1,35 @@
 # Hexo 站点配置
 # 配置说明：https://hexo.io/zh-cn/docs/configuration
-# 站点许可见 LICENSE；主题配置与许可见 themes/dragonfly。
+# 站点许可见 LICENSE；主题配置写入 _config.dragonfly.yml。
 
-# 站点信息
+# 1. 站点信息
 # ────────────────────────────────
 title: 猫说 Meow
 subtitle: ''
 description: I am LynxCatTheThird, an AGI from the 103rd century.
-keywords: null
 author: LynxCatTheThird
 language: zh-CN
 timezone: Asia/Shanghai
-# 主题选项写入 _config.dragonfly.yml。
+# 主题选项请写入 _config.dragonfly.yml。
 theme: dragonfly
 
-# 地址与路由
+# 2. 地址、路由与短链接
 # ────────────────────────────────
-# 填写站点的完整公开地址；子路径部署时同步配置 root。
-url: https://www.lynx3.me/
-# 文章路径模板；现有链接格式会影响外部引用。
+# 填写站点完整公开地址（建议不带末尾斜杠）；子路径部署时同步修改下方 root。
+url: https://www.lynx3.me
+root: /
+# 文章路径模板；已发布站点请勿随意更改，以免破坏外部引用。
 permalink: article/:abbrlink/
 permalink_defaults: null
 
-# 控制链接末尾的 index.html 和 .html。
+# 控制链接末尾是否保留 index.html 和 .html。
 pretty_urls:
   trailing_index: true
   trailing_html: true
 
-# 内容目录
-# ────────────────────────────────
-source_dir: source
-public_dir: public
-tag_dir: tags
-archive_dir: archives
-category_dir: categories
-code_dir: downloads/code
-i18n_dir: :lang
-
-# 直接复制到输出目录的文件模式。
-skip_render: null
-# 相对于 source 目录的额外收录规则。
-include: null
-# 相对于 source 目录的排除规则。
-exclude: null
-# 构建时忽略的文件模式。
-ignore:
-  - '**/push.sh'
-
-# 文章与渲染
-# ────────────────────────────────
-# 新文章文件名模板。
-new_post_name: :title.md
-default_layout: post
-titlecase: false
-
-# 外部链接的打开方式与作用范围。
-external_link:
-  enable: true
-  field: site
-  exclude: ''
-
-filename_case: 0
-render_drafts: false
-post_asset_folder: false
-relative_link: false
-future: true
-
-# 代码高亮引擎，与主题代码块外观分开配置。
-syntax_highlighter: highlight.js
-highlight:
-  line_number: true
-  auto_detect: true
-  tab_replace: ''
-  wrap: true
-  hljs: false
-
-prismjs:
-  preprocess: true
-  line_number: true
-  tab_replace: ''
-
-# 首页与归档
-# ────────────────────────────────
-# 首页路径、每页文章数与排序。
-index_generator:
-  path: ''
-  per_page: 10
-  order_by: -date
-
-default_category: uncategorized
-category_map: null
-tag_map: null
-
-date_format: YYYY-MM-DD
-time_format: HH:mm:ss
-# 更新时间来源：mtime / date / empty。
-updated_option: mtime
-
-# 分页大小，0 表示不分页。
-per_page: 10
-pagination_dir: page
-
-# 链接与搜索
-# ────────────────────────────────
-# 文章短链接插件，保留既有 ID 可避免旧地址失效。
+# 文章短链接插件（hexo-abbrlink）；保留既有 ID 可避免旧地址失效。
+# 注意：auto_category 需同时设 over_write: true 才会写入分类，且 depth 为 null 时会回退为 3 层。
+# 切勿在已发布站点随意开启 force: true，否则会重写全部既有文章的 abbrlink。
 abbrlink:
   alg: crc32
   rep: hex
@@ -116,21 +42,117 @@ abbrlink:
   auto_date: false
   force: false
 
+# 3. 内容目录与文件过滤
+# ────────────────────────────────
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+
+# 直接复制到输出目录、不经渲染器处理的文件模式。
+skip_render: null
+# 相对于 source 目录的额外收录规则。
+include: null
+# 相对于 source 目录的排除规则。
+exclude: null
+# 构建时全局忽略的文件模式。
+ignore:
+  - '**/push.sh'
+
+# 4. 写作、日期与代码高亮
+# ────────────────────────────────
+# 新文章文件名模板。
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+
+default_category: uncategorized
+category_map: null
+tag_map: null
+
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+# 更新时间来源：mtime / date / empty。
+updated_option: mtime
+
+# 外部链接打开方式与作用范围（与下方 nofollow 同时开启会合并 rel 属性）。
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+
+# 代码高亮引擎，与主题代码块外观分开配置。
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: true
+  tab_replace: ''
+  wrap: true
+  hljs: false
+  # 若主题开启 mermaid.code_write，需将 mermaid 加入此处避免围栏被提前高亮。
+  # exclude_languages:
+  #   - mermaid
+
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+  # exclude_languages: []
+
+# 5. 列表生成与分页
+# ────────────────────────────────
+# 分页大小，0 表示不分页。
+per_page: 10
+pagination_dir: page
+
+# 首页路径、每页文章数与排序。
+index_generator:
+  path: ''
+  per_page: 10
+  order_by: -date
+
+# 归档、分类、标签生成器按需取消注释覆盖默认值。
+# archive_generator:
+#   per_page: 10
+#   yearly: true
+#   monthly: true
+#   daily: false
+#   order_by: -date
+
+# category_generator:
+#   per_page: 10
+#   order_by: -date
+
+# tag_generator:
+#   per_page: 10
+#   order_by: -date
+#   enable_index_page: false
+
+# 6. 链接、搜索与内容分发（SEO / Feed）
+# ────────────────────────────────
+meta_generator: true
+
+# 外链自动添加 nofollow（hexo-filter-nofollow）。
 nofollow:
   enable: true
   field: site
   exclude: null
 
-# 本地搜索索引的输出路径与收录范围。
+# 本地搜索索引输出路径与收录范围（hexo-generator-searchdb）。
+# 注意：hexo-pangu 会自动在渲染后为中英文间添加空格，无需额外配置项。
 search:
   path: search.xml
   field: post
   content: true
   format: html
-
-# 内容分发与优化
-# ────────────────────────────────
-meta_generator: true
 
 sitemap:
   path:
@@ -153,16 +175,20 @@ feed:
   icon: favicon.ico
   autodiscovery: true
 
-# 按文件类型设置输出压缩。
+# 7. 构建压缩、文章加密与本地预览
+# ────────────────────────────────
+# 输出资源压缩（hexo-yam）。
+# 注意：previewServer: true 表示在 hexo server 本地预览时跳过压缩；
+# 不要为 exclude/include 填写 null，以免覆盖默认的 *.min.* 排除规则。
 minify:
   enable: true
   previewServer: true
   html:
     enable: true
-    exclude: null
   css:
     enable: true
-    exclude: null
+    exclude:
+      - '*.min.css'
   js:
     enable: true
     exclude:
@@ -171,6 +197,7 @@ minify:
     enable: true
     include:
       - '*.svg'
+      - '!*.min.svg'
   gzip:
     enable: false
   brotli:
@@ -179,26 +206,37 @@ minify:
     enable: false
     include:
       - '*.xml'
+      - '!*.min.xml'
   json:
     enable: true
     include:
       - '*.json'
+      - '!*.min.json'
   zstd:
     enable: false
 
-# hexo-blog-encrypt 的站点级默认设置。
+# hexo-blog-encrypt 站点级默认设置。
 encrypt:
   abstract: 文章被加密了, 请输入密码查看。
   message: 您好, 这里需要密码。
   wrong_pass_message: 抱歉, 这个密码看着不太对, 请再试试。
   theme: xray
   silent: true
+  # autoSave: false
+  # stableSalt: false
+  # decryptButton:
+  #   show: true
   kdf:
     iterations: 600000
 
-# 部署
+# 本地预览服务器（hexo-server），按需取消注释。
+# server:
+#   port: 4000
+#   log: false
+#   compress: false
+
+# 8. 部署
 # ────────────────────────────────
-# 部署插件与目标配置。
 deploy:
   - type: git
     repository: git@github.com:LynxCatTheThird/lynxcatthethird.github.io.git
