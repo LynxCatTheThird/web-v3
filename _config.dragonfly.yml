@@ -93,9 +93,9 @@ font:
   # 代码字号，如 13px；留空跟随正文基准字号。
   code_font_size: null
   # 正文 font-family 列表；第三方字体需通过 inject.head 自行引入 CSS。
-  font_family: "'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"
+  font_family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
   # 代码 font-family 列表，建议包含等宽字体。
-  code_font_family: "'JetBrains Mono', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif"
+  code_font_family: "'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Liberation Mono', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', monospace"
 
 # 标题专用字体及其样式表地址。
 blog_title_font:
@@ -894,6 +894,8 @@ inject:
     - <link rel="stylesheet" href="/css/custom.css">
     - >-
       <link rel="stylesheet"
-      href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css">
+      href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css"
+      media="print" onload="this.media='all'"><noscript><link rel="stylesheet"
+      href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css"></noscript>
   bottom:
     # - '<script src="/js/custom-widget.js"></script>'
