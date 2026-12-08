@@ -24,7 +24,7 @@ permalink_defaults: null
 
 # 控制链接末尾是否保留 index.html 和 .html。
 pretty_urls:
-  trailing_index: true
+  trailing_index: false
   trailing_html: true
 
 # 文章短链接插件（hexo-abbrlink）；保留既有 ID 可避免旧地址失效。
