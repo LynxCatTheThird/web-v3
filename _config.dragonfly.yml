@@ -891,11 +891,11 @@ preloader:
 # head 在 </head> 前注入，bottom 在 </body> 前注入。
 inject:
   head:
-    - <link rel="stylesheet" href="/css/custom.css">
+    - <link data-swup-theme rel="stylesheet" href="/css/custom.css">
     - >-
-      <link rel="stylesheet"
+      <link data-swup-theme rel="stylesheet"
       href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css"
-      media="print" onload="this.media='all'"><noscript><link rel="stylesheet"
+      media="print" onload="this.media='all'"><noscript data-swup-theme><link rel="stylesheet"
       href="https://registry.npmmirror.com/@fontsource/jetbrains-mono/5.3.0/files/latin-400.css"></noscript>
   bottom:
     # - '<script src="/js/custom-widget.js"></script>'
