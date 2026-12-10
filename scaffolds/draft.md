@@ -4,7 +4,7 @@ date: {{ date }}
 updated: {{ date }}
 categories:
 tags:
-ai: 
-cover: 
-description: 
+ai:
+cover:
+description:
 ---

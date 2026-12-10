@@ -1,8 +1,11 @@
 {
   "name": "web-v3",
   "version": "1.0.0",
-  "license": "PolyForm Noncommercial License",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.15.0"
+  },
   "scripts": {
     "build": "hexo generate",
     "test": "npm --prefix themes/dragonfly test",

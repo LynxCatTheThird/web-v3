@@ -1,7 +1,7 @@
 ---
 title: 友情链接
 date: 2023-04-05 14:41:43
-update: 2025-02-21 00:06:43
+updated: 2025-02-21 00:06:43
 type: "link"
 random: true
 ---

@@ -32,7 +32,7 @@ menu:
   标签: /tags/ || fas fa-tags
   分类: /categories/ || fas fa-folder-open
   友链: /link/ || fas fa-link
-  关于||fas fa-list:
+  关于 || fas fa-list:
     关于我: /about/ || fas fa-user
     条款与政策: /policy/ || fas fa-envelope-open-text
     AI 标识说明: /policy/ai/ || fas fa-carrot
@@ -285,7 +285,7 @@ category_per_img:
   # 技术: /img/categories/tech.jpg
 
 # 页脚背景图片；false 使用默认背景。
-footer_img: linear-gradient(to right, rgb(0, 180, 219), rgb(0, 131, 176));
+footer_img: linear-gradient(to right, rgb(0, 180, 219), rgb(0, 131, 176))
 
 cover:
   # 在首页文章卡片显示封面。
@@ -476,16 +476,16 @@ noticeOutdate:
   # 提示位置：top / bottom。
   position: top
 
-# 文章 AI 参与程度标识（优先读取 Front-matter ai 字段，未填写时兼容读取 A0–A4 标签）。
+# 文章 AI 参与程度标识（支持 Front-matter ai 字段，未填写时回退读取 A0–A4 标签）。
 ai_notice:
   enable: true
   # 提示外观：flat / simple。
   style: flat
-  # 标识分级说明页地址。
+  # 标识分级说明页地址，留空不输出链接。
   policy_url: /policy/ai/
   # 从标签列表、标签云、标签计数和相关文章匹配中隐藏 A0–A4 等级标签。
   hide_tags: true
-  # 正文顶部渲染显式提示块的等级列表。
+  # 正文顶部渲染显式提示块的等级列表；设为空数组 [] 时仅输出 head 隐式标识。
   show_levels:
     - A0
     - A1
@@ -495,14 +495,17 @@ ai_notice:
   # 在文章 <head> 输出隐式标识（对应《人工智能生成合成内容标识办法》/ GB 45438-2025）。
   meta:
     enable: true
+    # A1–A4 输出 GB 45438-2025 附录 E 的 AIGC JSON；以下两项留空时分别回退站点 author 与 url 域名。
     producer: null
     propagator: null
 
 # 7. Markdown、公式与图表渲染
 # ────────────────────────────────
 
+# 仅在使用内置渲染器（auto 且无站点渲染器，或 theme）时应用以下 Markdown 参数。
+# 与 math 联动：主题公式预渲染仅消费内置渲染器产生的 math-source 占位节点。
 markdown:
-  # auto 保留已安装的渲染器；theme 使用内置渲染器；external 使用站点渲染器。
+  # auto 保留已安装的站点渲染器；theme 使用内置渲染器；external 仅使用站点渲染器。
   renderer: theme
   html: true
   xhtmlOut: true
@@ -512,17 +515,24 @@ markdown:
   quotes: "“”‘’"
   langPrefix: language-
   maxNesting: 100
+  # 标题锚点（markdown-it-anchor）；目录与滚动锚点依赖标题 id，建议保持启用。
   anchor:
     enable: true
     level: 1
     uniqueSlugStartIndex: 2
     tabIndex: false
+    # false 关闭；或设为 headerLink / linkInsideHeader / linkAfterHeader / ariaHidden。
     permalink: false
+  # 公式分隔符提取（@mdit/plugin-tex），由下方 math 配置决定渲染引擎。
   tex:
     enable: true
+    # all 同时匹配 $/$$ 与 \(/\[；dollars 仅匹配 $/$$；brackets 仅匹配 \(/\[。
     delimiters: all
+    # 将 ```math 围栏解析为块级公式。
     mathFence: false
+    # 允许行内 $...$ 首尾带空格（不推荐，易误匹配货币符号）。
     allowInlineWithSpace: false
+  # 扩展语法插件：布尔值开关；支持选项的插件（footnote/spoiler/tasklist）可改写为对象。
   plugins:
     abbr: true
     dl: true
@@ -611,7 +621,7 @@ note:
 
 mermaid:
   enable: true
-  # 适配输出为 pre > code.mermaid 的围栏；内置渲染建议使用 mermaid 标签。
+  # 适配输出为 pre > code.mermaid / code.language-mermaid 的围栏；开启 highlight.js 时需将 mermaid 加入 exclude_languages。
   code_write: false
   # 浅色和深色模式的图表主题。
   theme:
@@ -815,7 +825,7 @@ navigation:
   preload: true
   # 页面和脚本加载超时，单位：毫秒。
   timeout: 10000
-  # 精确匹配 pathname，子路径部署务必含 root，如 /blog/policy/；查询参数与片段不参与比较。
+  # 精确匹配 pathname（填写站点内路径如 /policy/，子路径 root 会自动拼接，已含 root 也不会重复拼接）；查询参数与片段不参与比较。
   exclude:
     # - /policy/
 

@@ -10,11 +10,17 @@ a {
   /* 移除默认下划线 */
 }
 
-/* 对于所有在 #article-container 和 .post-copyright 内的 a 标签，排除含有图片或具有 .headerlink 类的链接，在其前面加上一个图标 */
+/* 恢复文章提示块说明链接的悬停下划线反馈 */
+.post-notice .post-notice-link:hover {
+  text-decoration: underline !important;
+}
+
+/* 对于所有在 #article-container 和 .post-copyright 内的 a 标签，排除含有图片、标题锚点、按钮、脚注锚点/返回、文章提示链接及黑幕内链接，在其前面加上一个图标 */
 #article-container
-  a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.post-notice-link)::before,
+  a:not(:has(img)):not(.headerlink):not(.header-anchor):not(.footnote-anchor):not(.footnote-backref):not([class^="btn-"]):not(.post-notice-link):not(span.spoiler a)::before,
 .post-copyright a::before {
-  font-family: FontAwesome;
+  font-family: "Font Awesome 7 Free";
+  font-weight: 900;
   /* 指定使用的字体系列 */
   content: "\f35d";
   /* 字符内容, 这里是 FontAwesome 中的一个图标编码 */
@@ -27,7 +33,7 @@ a {
 /* 对于没有包含图片且非 .headerlink 类型、.post-copyright、.footnote-backref 下的 a 标签设置样式 */
 /* 注意：这里排除了黑幕(span.spoiler)下的 a 标签，防止下划线穿透黑幕 */
 #article-container
-  a:not(:has(img)):not(.headerlink):not(.footnote-backref):not(
+  a:not(:has(img)):not(.headerlink):not(.header-anchor):not(.footnote-anchor):not(.footnote-backref):not(
     [class^="btn-"]
   ):not(.post-notice-link):not(span.spoiler a),
 .post-copyright a {
@@ -38,7 +44,10 @@ a {
 }
 
 /* 当鼠标悬停在这些链接上时改变样式 */
-#article-container a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.post-notice-link):hover,
+#article-container
+  a:not(:has(img)):not(.headerlink):not(.header-anchor):not(.footnote-anchor):not(.footnote-backref):not(
+    [class^="btn-"]
+  ):not(.post-notice-link):not(span.spoiler a):hover,
 .post-copyright a:hover {
   border-bottom-color: transparent;
   /* 悬停时移除底部边界线颜色 */
@@ -97,9 +106,7 @@ span.spoiler code {
   /* 过渡效果 */
 }
 
-[data-theme="dark"] span.spoiler,
-[data-theme="dark"] span.spoiler a,
-[data-theme="dark"] span.spoiler code {
+[data-theme="dark"] span.spoiler {
   background-color: #252525 !important;
   /* 深灰色在暗色模式下过渡更自然 */
   color: transparent !important;
@@ -108,32 +115,46 @@ span.spoiler code {
   /* 过渡效果 */
 }
 
-/* 当用户将鼠标移到黑幕 元素上时改变颜色 */
+/* 当用户将鼠标移到黑幕或键盘聚焦黑幕时显露内容 */
 span.spoiler:hover,
-span.spoiler:active {
+span.spoiler:active,
+span.spoiler:focus,
+span.spoiler:focus-within {
   background-color: rgba(128, 128, 128, 0.2) !important;
   /* 背景变为半透明高亮 */
   color: var(--font-color) !important;
   /* 使用变量定义的颜色值，让文字显现出来 */
 }
 
-/* 当用户将鼠标移到黑幕内部的 <code> 元素上时改变颜色 */
+/* 黑幕显露时同步显示内部的 <code> 元素 */
+span.spoiler:hover code,
+span.spoiler:active code,
+span.spoiler:focus code,
+span.spoiler:focus-within code,
 span.spoiler code:hover {
-  background: rgba(27, 31, 35, 0.05) !important;
+  background-color: rgba(27, 31, 35, 0.05) !important;
   color: #f47466 !important;
   transition: all 0.2s ease;
   /* 过渡效果 */
 }
 
+[data-theme="dark"] span.spoiler:hover code,
+[data-theme="dark"] span.spoiler:active code,
+[data-theme="dark"] span.spoiler:focus code,
+[data-theme="dark"] span.spoiler:focus-within code,
 [data-theme="dark"] span.spoiler code:hover {
-  background: #2c2c2c !important;
+  background-color: #2c2c2c !important;
   transition: all 0.2s ease;
   /* 过渡效果 */
 }
 
-/* 如果黑幕中包含链接，那么当其或其中的链接被悬停时更改颜色 */
+/* 如果黑幕中包含链接，那么当黑幕显露或链接被悬停/聚焦时显示链接颜色 */
 span.spoiler:hover a,
+span.spoiler:active a,
+span.spoiler:focus a,
+span.spoiler:focus-within a,
 span.spoiler a:hover {
+  background-color: transparent !important;
   color: #49b1f5 !important;
   /* 更改为特定的蓝色 */
 }
