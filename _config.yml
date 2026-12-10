@@ -146,14 +146,6 @@ nofollow:
   field: site
   exclude: null
 
-# 本地搜索索引输出路径与收录范围（hexo-generator-searchdb）。
-# 注意：hexo-pangu 会自动在渲染后为中英文间添加空格，无需额外配置项。
-search:
-  path: search.xml
-  field: post
-  content: true
-  format: html
-
 sitemap:
   path:
     - sitemap.xml
@@ -193,6 +185,7 @@ minify:
     enable: true
     exclude:
       - '*.min.js'
+      - 'pagefind/**'
   svg:
     enable: true
     include:

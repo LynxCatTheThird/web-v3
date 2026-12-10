@@ -12,7 +12,7 @@ a {
 
 /* 对于所有在 #article-container 和 .post-copyright 内的 a 标签，排除含有图片或具有 .headerlink 类的链接，在其前面加上一个图标 */
 #article-container
-  a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.ai-notice-link)::before,
+  a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.post-notice-link)::before,
 .post-copyright a::before {
   font-family: FontAwesome;
   /* 指定使用的字体系列 */
@@ -29,7 +29,7 @@ a {
 #article-container
   a:not(:has(img)):not(.headerlink):not(.footnote-backref):not(
     [class^="btn-"]
-  ):not(.ai-notice-link):not(span.spoiler a),
+  ):not(.post-notice-link):not(span.spoiler a),
 .post-copyright a {
   border-bottom: 2px solid;
   /* 给链接下方加粗线 */
@@ -38,7 +38,7 @@ a {
 }
 
 /* 当鼠标悬停在这些链接上时改变样式 */
-#article-container a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.ai-notice-link):hover,
+#article-container a:not(:has(img)):not(.headerlink):not([class^="btn-"]):not(.post-notice-link):hover,
 .post-copyright a:hover {
   border-bottom-color: transparent;
   /* 悬停时移除底部边界线颜色 */
