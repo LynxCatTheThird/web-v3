@@ -83,7 +83,7 @@ time_format: HH:mm:ss
 # 更新时间来源：mtime / date / empty。
 updated_option: mtime
 
-# 外部链接打开方式与作用范围（与下方 nofollow 同时开启会合并 rel 属性）。
+# 外部链接打开方式与作用范围（与主题 seo.nofollow 同时开启会合并 rel 属性）。
 external_link:
   enable: true
   field: site
@@ -139,12 +139,6 @@ index_generator:
 # 6. 链接、搜索与内容分发（SEO / Feed）
 # ────────────────────────────────
 meta_generator: true
-
-# 外链自动添加 nofollow（hexo-filter-nofollow）。
-nofollow:
-  enable: true
-  field: site
-  exclude: null
 
 sitemap:
   path:
